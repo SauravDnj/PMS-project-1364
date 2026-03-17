@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project #1364 — Full Details</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f2f5;
+      color: #222;
+      padding: 20px;
+    }
+
+    /* ─── TOP HEADER ─────────────────────────────────────── */
+    .page-header {
+      background: linear-gradient(135deg, #1a3c6e, #2d6abf);
+      color: white;
+      padding: 28px 32px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .page-header h1 { font-size: 1.7rem; font-weight: 700; }
+    .page-header .meta { font-size: 0.9rem; opacity: 0.85; margin-top: 4px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-pending  { background: #fff3cd; color: #856404; }
+    .badge-approved { background: #d1e7dd; color: #0f5132; }
+    .badge-rejected { background: #f8d7da; color: #842029; }
+
+    /* ─── SECTION CARD ───────────────────────────────────── */
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a3c6e;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e8eef6;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title .icon { font-size: 1.1rem; }
+
+    /* ─── TWO-COLUMN GRID ────────────────────────────────── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    @media (max-width: 768px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* ─── FIELD ROW ──────────────────────────────────────── */
+    .field { margin-bottom: 14px; }
+    .field-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #6c757d;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .field-value {
+      font-size: 0.95rem;
+      color: #1a1a2e;
+      background: #f8f9fa;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border-left: 3px solid #2d6abf;
+      line-height: 1.5;
+    }
+    .field-value.full {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* ─── API INFO BOX ───────────────────────────────────── */
+    .api-box {
+      background: #0d1117;
+      color: #58a6ff;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      margin-bottom: 20px;
+      word-break: break-all;
+      line-height: 1.6;
+    }
+    .api-box .method {
+      display: inline-block;
+      background: #238636;
+      color: white;
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-right: 10px;
+    }
+
+    /* ─── FLOW DIAGRAM ───────────────────────────────────── */
+    .flow-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .flow-step {
+      background: #e8eef6;
+      color: #1a3c6e;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .flow-step.active {
+      background: #2d6abf;
+      color: white;
+    }
+    .flow-step.complete {
+      background: #198754;
+      color: white;
+    }
+    .flow-arrow {
+      color: #adb5bd;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* ─── FINANCIALS TABLE ───────────────────────────────── */
+    .fin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .fin-table th {
+      background: #1a3c6e;
+      color: white;
+      padding: 10px 12px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .fin-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e9ecef;
+      text-align: right;
+    }
+    .fin-table td.source-col {
+      text-align: left;
+      font-weight: 600;
+      color: #1a3c6e;
+      background: #f0f4fb;
+    }
+    .fin-table tr:hover td { background: #f8f9fa; }
+    .fin-table tr:hover td.source-col { background: #e8eef6; }
+    .fin-table tfoot td {
+      font-weight: 700;
+      background: #e8eef6;
+      color: #1a3c6e;
+      border-top: 2px solid #1a3c6e;
+    }
+    .amount { color: #198754; }
+    .zero   { color: #adb5bd; }
+
+    /* ─── RISK TABLE ─────────────────────────────────────── */
+    .risk-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .risk-table th {
+      background: #6c3483;
+      color: white;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+    .risk-table td { padding: 10px 14px; border-bottom: 1px solid #e9ecef; }
+    .risk-badge-low    { background: #d1e7dd; color: #0f5132; padding: 3px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; }
+    .risk-badge-medium { background: #fff3cd; color: #856404; padding: 3px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; }
+    .risk-badge-high   { background: #f8d7da; color: #842029; padding: 3px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; }
+
+    /* ─── REMARKS TIMELINE ───────────────────────────────── */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 9px; top: 0; bottom: 0;
+      width: 2px;
+      background: #dee2e6;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -24px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid white;
+      box-shadow: 0 0 0 2px currentColor;
+    }
+    .dot-ummal      { background: #0d6efd; color: #0d6efd; }
+    .dot-masool     { background: #6f42c1; color: #6f42c1; }
+    .dot-department { background: #fd7e14; color: #fd7e14; }
+    .dot-board      { background: #198754; color: #198754; }
+
+    .remark-card {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 14px 16px;
+      border-left: 4px solid;
+    }
+    .remark-ummal      { border-color: #0d6efd; }
+    .remark-masool     { border-color: #6f42c1; }
+    .remark-department { border-color: #fd7e14; }
+    .remark-board      { border-color: #198754; }
+
+    .remark-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .remark-source-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 10px;
+      border-radius: 10px;
+    }
+    .tag-ummal      { background: #cfe2ff; color: #084298; }
+    .tag-masool     { background: #e2d9f3; color: #432874; }
+    .tag-department { background: #ffe5d0; color: #7d3600; }
+    .tag-board      { background: #d1e7dd; color: #0f5132; }
+
+    .remark-name  { font-weight: 600; font-size: 0.88rem; color: #2c2c2c; }
+    .remark-date  { font-size: 0.78rem; color: #6c757d; }
+    .remark-text  { font-size: 0.9rem; color: #444; line-height: 1.6; white-space: pre-wrap; }
+
+    /* ─── SYNC SECTION ───────────────────────────────────── */
+    .sync-box {
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .sync-box h4 { color: #1b5e20; margin-bottom: 10px; font-size: 0.9rem; }
+    .sync-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+    .sync-num {
+      background: #1b5e20;
+      color: white;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ─── WHERE DOES IT SHOW ─────────────────────────────── */
+    .where-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    .where-table th {
+      background: #495057;
+      color: white;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+    .where-table td { padding: 10px 14px; border-bottom: 1px solid #e9ecef; vertical-align: top; }
+    .where-table tr:nth-child(even) td { background: #f8f9fa; }
+
+    .url-chip {
+      display: inline-block;
+      background: #0d1117;
+      color: #7ee787;
+      font-family: monospace;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+    .page-chip {
+      display: inline-block;
+      background: #1a3c6e;
+      color: white;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    /* ─── STATUS ROW ─────────────────────────────────────── */
+    .status-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .status-card {
+      flex: 1;
+      min-width: 160px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      border: 1px solid #dee2e6;
+    }
+    .status-card .label { font-size: 0.72rem; color: #6c757d; text-transform: uppercase; margin-bottom: 6px; }
+    .status-card .value { font-size: 1.1rem; font-weight: 700; }
+
+    hr.section-divider {
+      border: none;
+      border-top: 1px dashed #dee2e6;
+      margin: 16px 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  PAGE HEADER                                            -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page-header">
+  <div>
+    <div class="meta">PROJECT ID: 1364 &nbsp;|&nbsp; PMS – Project Management System</div>
+    <h1>Source for Jamaat Income</h1>
+    <div class="meta" style="margin-top:8px;">
+      Jamaat: <strong>AMRELI</strong> &nbsp;|&nbsp; Jamiat: <strong>BHAVNAGAR</strong> &nbsp;|&nbsp;
+      Category: <strong>Jamaat Income Generation &gt; Shop</strong>
+    </div>
+  </div>
+  <div style="text-align:right;">
+    <span class="badge badge-pending">Admin: Pending</span><br/>
+    <span class="badge badge-pending" style="margin-top:6px;display:inline-block;">Dept: Pending</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  SECTION 1 – API DETAILS                                -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-title"><span class="icon">🔗</span> API Endpoint — Full Summary</div>
+
+  <div class="api-box">
+    <span class="method">GET</span>
+    https://pmsapi.alvazarat.org/api/application/projects/full-summary/?project_id=1364
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="field-label">Defined In (Django File)</div>
+      <div class="field-value"><code>application/apis/views.py</code> — <code>ProjectFullSummaryView</code></div>
+    </div>
+    <div>
+      <div class="field-label">URL Pattern (Django URLs)</div>
+      <div class="field-value"><code>api/application/projects/full-summary/</code></div>
+    </div>
+    <div>
+      <div class="field-label">Query Parameter</div>
+      <div class="field-value"><code>project_id=1364</code> — fetches Project with <code>id=1364</code></div>
+    </div>
+    <div>
+      <div class="field-label">Consumed By (External)</div>
+      <div class="field-value">
+        <strong>taamiraat.org</strong> — Taamiraat project tracking system<br/>
+        <span style="font-size:0.8rem;color:#6c757d;">POST → <code>https://taamiraat.org/API.aspx/uploadproject</code></span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider"/>
+
+  <div class="field-label" style="margin-bottom:8px;">Where This Data Is Displayed / Used</div>
+  <table class="where-table">
+    <thead>
+      <tr>
+        <th>Field / Section</th>
+        <th>Shown On Page / System</th>
+        <th>URL / Location</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Project name, jamaat, status</td>
+        <td><span class="page-chip">Admin List View</span></td>
+        <td><span class="url-chip">/myadmin/application/project/</span></td>
+      </tr>
+      <tr>
+        <td>All fields (edit form)</td>
+        <td><span class="page-chip">Admin Change Page</span></td>
+        <td><span class="url-chip">/myadmin/application/project/1364/change/</span></td>
+      </tr>
+      <tr>
+        <td>Full summary JSON (this API)</td>
+        <td><span class="page-chip">Taamiraat Website</span></td>
+        <td><span class="url-chip">taamiraat.org</span></td>
+      </tr>
+      <tr>
+        <td>Enayat funding sync</td>
+        <td><span class="page-chip">Alvazarat Budget System</span></td>
+        <td><span class="url-chip">alvazarat.com/budget/put_enayat_projects.aspx</span></td>
+      </tr>
+      <tr>
+        <td>Budget sync (board-approved)</td>
+        <td><span class="page-chip">Budget App</span></td>
+        <td><span class="url-chip">budget.alvazarat.org/API/BudgetSync/PostDevelopmentPlan</span></td>
+      </tr>
+      <tr>
+        <td>Ummal Kagaz PDF letter</td>
+        <td><span class="page-chip">Admin Action (Complete Stage)</span></td>
+        <td><span class="url-chip">/myadmin/application/project/print-ummal-kagaz/1364/</span></td>
+      </tr>
+      <tr>
+        <td>Swagger API Docs</td>
+        <td><span class="page-chip">Developer Docs</span></td>
+        <td><span class="url-chip">/swagger/</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  SECTION 2 – PROJECT BASIC INFO                         -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-title"><span class="icon">📋</span> Project Basic Information</div>
+  <div class="grid-3">
+    <div class="field">
+      <div class="field-label">Project ID</div>
+      <div class="field-value">1364</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Project Name</div>
+      <div class="field-value">Source for Jamaat income</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Project Ranking</div>
+      <div class="field-value">⭐ 1 / 10 (Top Priority)</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Jamaat (Mauze)</div>
+      <div class="field-value">AMRELI &nbsp;<span style="color:#6c757d;font-size:0.8rem;">(ID: 230)</span></div>
+    </div>
+    <div class="field">
+      <div class="field-label">Jamiat</div>
+      <div class="field-value">BHAVNAGAR &nbsp;<span style="color:#6c757d;font-size:0.8rem;">(ID: 29)</span></div>
+    </div>
+    <div class="field">
+      <div class="field-label">Exec Sponsor (Created By)</div>
+      <div class="field-value" style="font-size:0.82rem;">20352551 Shaikh Ismail bhai Shaikh Qurbanhusain bhai Galiakotwala</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Category (Tier 1)</div>
+      <div class="field-value">Jamaat Income Generation</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Sub-Category (Tier 2)</div>
+      <div class="field-value">Shop</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Impacted Umoor</div>
+      <div class="field-value">UMOOR AL-AMLAAK</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Owner Department</div>
+      <div class="field-value">Waqf</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Stakeholder Department</div>
+      <div class="field-value">Amalat</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Time Period (Months)</div>
+      <div class="field-value">0 Months</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  SECTION 3 – PROJECT SCOPE                              -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-title"><span class="icon">🎯</span> Project Scope Statement</div>
+  <div class="grid-2">
+    <div class="field">
+      <div class="field-label">Purpose — Why is this project needed?</div>
+      <div class="field-value full">jamaat ni income thai take 12 umoor ma jaha zarurat hoi waha expence kari sake</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Deliverables — What will be produced?</div>
+      <div class="field-value full">shops</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Scope Exclusions — What will NOT be addressed?</div>
+      <div class="field-value full">shops siwa kai nahi bane</div>
+    </div>
+    <div class="field">
+      <div class="field-label">People Impacted</div>
+      <div class="field-value full">jamaat mazboot thase ane mumineen khush thase</div>
+    </div>
+  </div>
+  <div class="field" style="margin-top:4px;">
+    <div class="field-label">Site Assessment</div>
+    <div class="field-value full">commercial area che</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  SECTION 4 – FINANCIALS                                 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-title"><span class="icon">💰</span> Financial Details (Funding Sources)</div>
+
+  <p style="font-size:0.82rem;color:#6c757d;margin-bottom:14px;">
+    Data built in <code>application/utils.py → tamiraat_sync_projects()</code>.
+    Three approval levels: <strong>Ummal (Amil)</strong>, <strong>Department (Dept)</strong>, <strong>Board</strong>.
+    Synced to <code>taamiraat.org</code> and <code>budget.alvazarat.org</code>.
+  </p>
+
+  <table class="fin-table">
+    <thead>
+      <tr>
+        <th style="text-align:left;">Source Level</th>
+        <th>Mumin Donation</th>
+        <th>Sale / Rent</th>
+        <th>QH Others</th>
+        <th>Op. Jamaat</th>
+        <th>QH Dawat</th>
+        <th>Enayat Dawat</th>
+        <th>Total Cost</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="source-col">🏠 Ummal (Amil)</td>
+        <td><span class="zero">0</span></td>
+        <td><span class="zero">0</span></td>
+        <td class="amount">40,00,000</td>
+        <td><span class="zero">0</span></td>
+        <td><span class="zero">0</span></td>
+        <td><span class="zero">0</span></td>
+        <td class="amount"><strong>73,00,000</strong></td>
+      </tr>
+      <tr>
+        <td class="source-col">🏢 Department</td>
+        <td><span class="zero">0</span></td>
+        <td><span class="zero">0</span></td>
+        <td class="amount">28,00,000</td>
+        <td><span class="zero">0</span></td>
+        <td><span class="zero">0</span></td>
+        <td><span class="zero">0</span></td>
+        <td class="amount"><strong>73,00,000</strong></td>
+      </tr>
+      <tr>
+        <td class="source-col">🏛️ Board</td>
+        <td><span class="zero">0</span></td>
+        <td><span class="zero">0</span></td>
+        <td class="amount">28,00,000</td>
+        <td><span class="zero">0</span></td>
+        <td><span class="zero">0</span></td>
+        <td><span class="zero">0</span></td>
+        <td class="amount"><strong>73,00,000</strong></td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td style="text-align:left;">Grand Total</td>
+        <td>0</td>
+        <td>0</td>
+        <td class="amount">96,00,000</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td class="amount">2,19,00,000</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div style="margin-top:12px; font-size:0.82rem; color:#6c757d;">
+    <strong>Column Key:</strong>
+    QH Others = Qardan Hasanah from Others &nbsp;|&nbsp;
+    QH Dawat = Qardan Hasanah from Dawat &nbsp;|&nbsp;
+    Op. Jamaat = Operating Income from Jamaat &nbsp;|&nbsp;
+    Enayat = Enayat from Dawat e Hadiyah
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  SECTION 5 – PROJECT STATUS & STAGE FLOW                -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-title"><span class="icon">🔄</span> Project Stage & Status Flow</div>
+
+  <div style="margin-bottom:16px;">
+    <div class="field-label" style="margin-bottom:8px;">Approval Stage Pipeline</div>
+    <div class="flow-wrapper">
+      <div class="flow-step complete">SA Masool ✓</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step complete">Data Verification ✓</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step complete">Department ✓</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step complete">Board ✓</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step active">Complete (Current)</div>
+    </div>
+  </div>
+
+  <div class="status-row">
+    <div class="status-card">
+      <div class="label">Admin Status</div>
+      <div class="value" style="color:#856404;"><span class="badge badge-pending">Pending</span></div>
+    </div>
+    <div class="status-card">
+      <div class="label">Dept Status</div>
+      <div class="value" style="color:#856404;"><span class="badge badge-pending">Pending</span></div>
+    </div>
+    <div class="status-card">
+      <div class="label">Board Approved Date</div>
+      <div class="value" style="font-size:0.9rem;">10-Oct-2023</div>
+    </div>
+    <div class="status-card">
+      <div class="label">Project Ranking</div>
+      <div class="value">⭐ 1</div>
+    </div>
+  </div>
+
+  <hr class="section-divider"/>
+
+  <div class="field-label" style="margin-bottom:8px;">Status Logic (from <code>utils.py → tamiraat_sync_projects()</code>)</div>
+  <div style="font-size:0.85rem;color:#444;line-height:1.7;">
+    <code>admin_status = Verified</code> when stage is <strong>Department, Board, or Complete</strong><br/>
+    <code>dept_status = Verified</code> when stage is <strong>Board or Complete</strong><br/>
+    Currently both show <strong>Pending</strong> → project is in <strong>Complete</strong> stage but <strong>not yet Verified</strong>
+    (requires all verification checklist items to be completed first).
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  SECTION 6 – RISKS                                      -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-title"><span class="icon">⚠️</span> Major Known Risks</div>
+  <table class="risk-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Risk Description</th>
+        <th>Risk Type</th>
+        <th>Mitigation Plan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>no</td>
+        <td><span class="risk-badge-low">Low</span></td>
+        <td>no</td>
+      </tr>
+    </tbody>
+  </table>
+  <div style="font-size:0.8rem;color:#6c757d;margin-top:8px;">
+    Note: Risks are stored as JSON in <code>Project.risks</code> field.
+    Sent to taamiraat.org as base64-encoded strings via <code>tamiraat_sync_projects()</code>.
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  SECTION 7 – REMARKS TIMELINE                           -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-title"><span class="icon">💬</span> Remarks Timeline</div>
+  <p style="font-size:0.82rem;color:#6c757d;margin-bottom:18px;">
+    Stored in <code>Project.remarks</code> (JSON list). Each remark has a <code>type</code> field
+    (ummal / masool / department / board) used to route display in frontend and reports.
+    Sent to taamiraat.org base64-encoded.
+  </p>
+
+  <div class="timeline">
+
+    <!-- Remark 1 – Ummal -->
+    <div class="timeline-item">
+      <div class="timeline-dot dot-ummal"></div>
+      <div class="remark-card remark-ummal">
+        <div class="remark-header">
+          <div>
+            <span class="remark-source-tag tag-ummal">Ummal</span>
+            <span class="remark-name" style="margin-left:8px;">20352551 SHK ISMAIL SHK QURBANHUSAIN GALIAKOTWALA</span>
+          </div>
+          <div class="remark-date">📅 15 Sep 2023, 21:15</div>
+        </div>
+        <div class="remark-text">shop banse to jamaat ni income thase</div>
+      </div>
+    </div>
+
+    <!-- Remark 2 – Masool -->
+    <div class="timeline-item">
+      <div class="timeline-dot dot-masool"></div>
+      <div class="remark-card remark-masool">
+        <div class="remark-header">
+          <div>
+            <span class="remark-source-tag tag-masool">Masool</span>
+            <span class="remark-name" style="margin-left:8px;">30334849 SHK ADNAN SHK SHABBIR YAMANI</span>
+          </div>
+          <div class="remark-date">📅 23 Sep 2023, 15:56</div>
+        </div>
+        <div class="remark-text">to be approved as per concerned dept guidelines</div>
+      </div>
+    </div>
+
+    <!-- Remark 3 – Department (detailed) -->
+    <div class="timeline-item">
+      <div class="timeline-dot dot-department"></div>
+      <div class="remark-card remark-department">
+        <div class="remark-header">
+          <div>
+            <span class="remark-source-tag tag-department">Department</span>
+            <span class="remark-name" style="margin-left:8px;">40473220 Mulla Aliakbar bhai Taher bhai Panagarwala</span>
+          </div>
+          <div class="remark-date">📅 07 Oct 2023, 16:29</div>
+        </div>
+        <div class="remark-text">Priority - A.
+New Jamaat Khana construction project was proposed last year in budget module from mauze Amreli. As there are Jamaat shops connected to Jamaat khana property on main road, seeking the opportunity to develop the property new shops could be constructed on main road as per market demand and Jamaat khana construction could be elevated to 1 &amp; 2 floor due to which the property will generate income for Jamaat &amp; Dawat E hadiyah too.
+Note - There are variation in figures submitted after consulting with Sigatul Waqf Trust Jamiat Masool.
+Pre project monthly Jamaat income - 700 rupees.
+Post project expected monthly income - 80 thousand to 1 lakh approx.
+Total project cost - 73,00,000.
+ROI - 13%.</div>
+      </div>
+    </div>
+
+    <!-- Remark 4 – Department (fast track) -->
+    <div class="timeline-item">
+      <div class="timeline-dot dot-department"></div>
+      <div class="remark-card remark-department">
+        <div class="remark-header">
+          <div>
+            <span class="remark-source-tag tag-department">Department</span>
+            <span class="remark-name" style="margin-left:8px;">40473220 Mulla Aliakbar bhai Taher bhai Panagarwala</span>
+          </div>
+          <div class="remark-date">📅 07 Oct 2023, 16:34</div>
+        </div>
+        <div class="remark-text">Humble request to consider this project on fast track.</div>
+      </div>
+    </div>
+
+    <!-- Remark 5 – Board -->
+    <div class="timeline-item">
+      <div class="timeline-dot dot-board"></div>
+      <div class="remark-card remark-board">
+        <div class="remark-header">
+          <div>
+            <span class="remark-source-tag tag-board">Board</span>
+            <span class="remark-name" style="margin-left:8px;">78652252 Taikhoom bs Shz. Huzaifa bs Mohiyuddin</span>
+          </div>
+          <div class="remark-date">📅 12 Oct 2023, 12:41</div>
+        </div>
+        <div class="remark-text">Approved in Board Meeting (10-10-2023)</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  SECTION 8 – SYNC FLOW TO EXTERNAL SYSTEMS              -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-title"><span class="icon">🔁</span> External System Sync Flow</div>
+  <p style="font-size:0.85rem;color:#6c757d;margin-bottom:16px;">
+    All sync logic lives in <code>application/utils.py</code>. Here is how this project's data flows out.
+  </p>
+
+  <div class="grid-2">
+
+    <!-- Taamiraat Sync -->
+    <div class="sync-box">
+      <h4>🌐 Taamiraat Sync (<code>tamiraat_sync_projects()</code>)</h4>
+      <div class="sync-step">
+        <div class="sync-num">1</div>
+        <div>Admin selects projects → clicks <strong>"Sync to Taamiraat"</strong> action in admin list</div>
+      </div>
+      <div class="sync-step">
+        <div class="sync-num">2</div>
+        <div>Financials are built into 3 rows: Amil / Dept / Board from <code>funding_sources</code> JSON</div>
+      </div>
+      <div class="sync-step">
+        <div class="sync-num">3</div>
+        <div>Remarks & risks are base64-encoded to handle special characters</div>
+      </div>
+      <div class="sync-step">
+        <div class="sync-num">4</div>
+        <div>POST → <code>https://taamiraat.org/API.aspx/uploadproject</code></div>
+      </div>
+      <div class="sync-step">
+        <div class="sync-num">5</div>
+        <div>Data is shown on <strong>taamiraat.org</strong> project portal for site tracking</div>
+      </div>
+    </div>
+
+    <!-- Enayat Sync -->
+    <div class="sync-box" style="background:#e3f2fd;border-color:#90caf9;">
+      <h4 style="color:#0d47a1;">💳 Enayat Sync (<code>enayat_sync_project()</code>)</h4>
+      <div class="sync-step">
+        <div class="sync-num" style="background:#0d47a1;">1</div>
+        <div>Triggered when project reaches <strong>Complete stage</strong> or via <code>/complete-manzoori</code> endpoint</div>
+      </div>
+      <div class="sync-step">
+        <div class="sync-num" style="background:#0d47a1;">2</div>
+        <div>Checks: <code>enayat_fund > 0</code> (Board-level Enayat amount must be set)</div>
+      </div>
+      <div class="sync-step">
+        <div class="sync-num" style="background:#0d47a1;">3</div>
+        <div>POST → <code>alvazarat.com/budget/put_enayat_projects.aspx</code></div>
+      </div>
+      <div class="sync-step">
+        <div class="sync-num" style="background:#0d47a1;">4</div>
+        <div>Local <code>EnayatProject</code> record created/updated, <code>synced_at</code> timestamp saved</div>
+      </div>
+      <div class="sync-step">
+        <div class="sync-num" style="background:#0d47a1;">5</div>
+        <div>Rate-limited: skips if synced within last <strong>5 minutes</strong></div>
+      </div>
+    </div>
+
+    <!-- Budget Sync -->
+    <div class="sync-box" style="background:#fce4ec;border-color:#f48fb1;">
+      <h4 style="color:#880e4f;">📊 Budget Sync (<code>budget_sync_projects()</code>)</h4>
+      <div class="sync-step">
+        <div class="sync-num" style="background:#880e4f;">1</div>
+        <div>Generates Bearer Token → <code>budget.alvazarat.org/API/userControl/GenerateToken</code></div>
+      </div>
+      <div class="sync-step">
+        <div class="sync-num" style="background:#880e4f;">2</div>
+        <div>Sends project financial breakdown (Ummal-level amounts) with year, category, jamaat</div>
+      </div>
+      <div class="sync-step">
+        <div class="sync-num" style="background:#880e4f;">3</div>
+        <div>POST → <code>budget.alvazarat.org/API/BudgetSync/PostDevelopmentPlan</code></div>
+      </div>
+      <div class="sync-step">
+        <div class="sync-num" style="background:#880e4f;">4</div>
+        <div>Updates <code>Project.synced_at</code> on success</div>
+      </div>
+    </div>
+
+    <!-- Admin PDF -->
+    <div class="sync-box" style="background:#f3e5f5;border-color:#ce93d8;">
+      <h4 style="color:#4a148c;">🖨️ Ummal Kagaz PDF (<code>project_ummal_kagaz()</code>)</h4>
+      <div class="sync-step">
+        <div class="sync-num" style="background:#4a148c;">1</div>
+        <div>Shown as ✉ envelope icon in admin list — <strong>only for Complete stage projects</strong></div>
+      </div>
+      <div class="sync-step">
+        <div class="sync-num" style="background:#4a148c;">2</div>
+        <div>Renders <code>application/project/ummal-kagaz.html</code> template with project data</div>
+      </div>
+      <div class="sync-step">
+        <div class="sync-num" style="background:#4a148c;">3</div>
+        <div>Converted to PDF via <strong>WeasyPrint</strong> (requires GTK libraries)</div>
+      </div>
+      <div class="sync-step">
+        <div class="sync-num" style="background:#4a148c;">4</div>
+        <div>Returns PDF as download: <code>{project_name}_ummal_kagaz.pdf</code></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  SECTION 9 – RAW API RESPONSE                           -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-title"><span class="icon">📄</span> Raw API Response (JSON)</div>
+  <pre style="background:#0d1117;color:#e6edf3;padding:20px;border-radius:8px;font-size:0.8rem;overflow-x:auto;line-height:1.6;">{
+  <span style="color:#79c0ff;">"jamaat_name"</span>: <span style="color:#a5d6ff;">"AMRELI"</span>,
+  <span style="color:#79c0ff;">"jamaat_id"</span>: <span style="color:#f2cc60;">230</span>,
+  <span style="color:#79c0ff;">"jamiat_name"</span>: <span style="color:#a5d6ff;">"BHAVNAGAR"</span>,
+  <span style="color:#79c0ff;">"jamiat_id"</span>: <span style="color:#f2cc60;">29</span>,
+  <span style="color:#79c0ff;">"project_id"</span>: <span style="color:#f2cc60;">1364</span>,
+  <span style="color:#79c0ff;">"project_name"</span>: <span style="color:#a5d6ff;">"Source for Jamaat income"</span>,
+  <span style="color:#79c0ff;">"cat_tier_1"</span>: <span style="color:#a5d6ff;">"Jamaat Income Generation"</span>,
+  <span style="color:#79c0ff;">"cat_tier_2"</span>: <span style="color:#a5d6ff;">"Shop"</span>,
+  <span style="color:#79c0ff;">"exec_sponsors"</span>: <span style="color:#a5d6ff;">"20352551 Shaikh Ismail bhai..."</span>,
+  <span style="color:#79c0ff;">"owner_dept"</span>: <span style="color:#a5d6ff;">"Waqf"</span>,
+  <span style="color:#79c0ff;">"stakeholder_dept"</span>: <span style="color:#a5d6ff;">"Amalat"</span>,
+  <span style="color:#79c0ff;">"umoor"</span>: <span style="color:#a5d6ff;">"UMOOR AL-AMLAAK"</span>,
+  <span style="color:#79c0ff;">"project_ranking"</span>: <span style="color:#f2cc60;">1</span>,
+  <span style="color:#79c0ff;">"financials"</span>: [ <span style="color:#8b949e;">/* 3 rows: Ummal, Department, Board */</span> ],
+  <span style="color:#79c0ff;">"risks"</span>: [ <span style="color:#8b949e;">/* 1 risk entry */</span> ],
+  <span style="color:#79c0ff;">"remarks"</span>: [ <span style="color:#8b949e;">/* 5 remarks: ummal, masool, 2× dept, board */</span> ],
+  <span style="color:#79c0ff;">"dept_status"</span>: <span style="color:#a5d6ff;">"Pending"</span>,
+  <span style="color:#79c0ff;">"admin_status"</span>: <span style="color:#a5d6ff;">"Pending"</span>
+}</pre>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  FOOTER                                                  -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div style="text-align:center;padding:20px 0;color:#6c757d;font-size:0.8rem;">
+  PMS — Project Management System &nbsp;|&nbsp; Project #1364 &nbsp;|&nbsp;
+  Admin: <code>/myadmin/application/project/1364/change/</code>
+</div>
+
+</body>
+</html>
